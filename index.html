@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Paint — Professional Painting Contractors | Barrie, ON</title>
+    <meta name="description" content="Pro Paint offers expert interior, exterior, and commercial painting services in Barrie, Ontario. Call 705-984-6097 for a free estimate.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --deep-blue: #0a1628;
+            --mid-blue: #1a2d50;
+            --accent-blue: #1e3a6e;
+            --orange: #e65c00;
+            --orange-light: #ff7b25;
+            --orange-dark: #cc4400;
+            --white: #ffffff;
+            --off-white: #f4f6f9;
+            --light-gray: #e2e6ec;
+            --text-dark: #1a1a2e;
+            --text-light: #5a6070;
+            --text-muted: #8890a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--deep-blue);
+            padding: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 22, 40, 0.97);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 72px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo i {
+            color: var(--orange);
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 4px rgba(230, 92, 0, 0.4));
+        }
+
+        .nav-logo span { color: var(--orange); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover { color: var(--orange-light); }
+
+        .nav-cta {
+            background: var(--orange) !important;
+            color: var(--white) !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            transition: all 0.2s !important;
+            box-shadow: 0 4px 14px rgba(230, 92, 0, 0.35);
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-light) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(230, 92, 0, 0.45);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+            padding: 100px 2rem 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, rgba(10,22,40,0.88) 0%, rgba(26,45,80,0.82) 50%, rgba(10,22,40,0.9) 100%);
+        }
+
+        .hero-img {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--white);
+            padding: 0.45rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span { color: var(--orange); }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(230, 92, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(230, 92, 0, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+
+        /* ===== SECTION COMMON ===== */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--orange);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header .section-tag {
+            display: inline-block;
+            color: var(--orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        #services {
+            background: var(--off-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .service-body {
+            padding: 1.8rem;
+        }
+
+        .service-body h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .service-body p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features li i {
+            color: var(--orange);
+            font-size: 0.8rem;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 4px solid var(--orange);
+            border-radius: 16px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+        }
+
+        .about-content h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 900;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-content h2 span { color: var(--orange); }
+
+        .about-tagline {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background: var(--deep-blue);
+            color: var(--white);
+        }
+
+        #contact .section-header h2 { color: var(--white); }
+
+        #contact .section-header p { color: rgba(255,255,255,0.7); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .contact-info > p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(230, 92, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            color: var(--orange);
+            font-size: 1.2rem;
+        }
+
+        .contact-detail h4 {
+            font-weight: 700;
+            color: var(--white);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-detail p, .contact-detail a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .contact-detail a:hover { color: var(--orange-light); }
+
+        .contact-form {
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .form-group select option {
+            background: var(--deep-blue);
+            color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--orange);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 4px 20px rgba(230, 92, 0, 0.35);
+        }
+
+        .btn-submit:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(230, 92, 0, 0.5);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #060e1a;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover { color: var(--orange-light); }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: -100vh;
+                left: 0;
+                right: 0;
+                background: var(--deep-blue);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                transition: top 0.3s ease;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                top: 72px;
+            }
+
+            .hamburger { display: block; }
+
+            .hero { min-height: 90vh; padding-top: 80px; }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image-wrapper { order: -1; }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .stats-row {
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            section { padding: 3rem 1.2rem; }
+
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 320px; justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container { padding: 0 1rem; }
+            .nav-logo { font-size: 1.3rem; }
+            .contact-form { padding: 1.5rem; }
+            .stat-number { font-size: 2rem; }
+        }
+
+        /* Splash accent on service cards */
+        .service-card:nth-child(1) { border-top: 4px solid var(--orange); }
+        .service-card:nth-child(2) { border-top: 4px solid var(--accent-blue); }
+        .service-card:nth-child(3) { border-top: 4px solid var(--orange); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fa-solid fa-paint-roller"></i>
+                Pro<span>Paint</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:+17059846097" class="nav-cta"><i class="fa-solid fa-phone"></i> (705) 984-6097</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <img class="hero-img"
+             src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=1920&q=80&fm=jpg&fit=crop"
+             alt="Professional painter at work"
+             loading="eager">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Barrie, Ontario</div>
+            <h1>Barrie's Trusted <span>Painting</span> Pros</h1>
+            <p class="hero-subtitle">
+                Premium interior, exterior, and commercial painting services. 
+                Over 15 years of transforming homes and businesses across Simcoe County.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fa-solid fa-calendar-check"></i> Get Free Estimate
+                </a>
+                <a href="#services" class="btn btn-outline">
+                    <i class="fa-solid fa-arrow-down"></i> Our Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">What We Do</p>
+                <h2>Our Painting Services</h2>
+                <p>From single rooms to entire commercial complexes — we deliver flawless results with premium paints and meticulous craftsmanship.</p>
+            </div>
+            <div class="services-grid">
+
+                <!-- Interior Painting -->
+                <div class="service-card">
+                    <img class="service-img"
+                         src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&fm=jpg&fit=crop"
+                         alt="Interior painting service"
+                         loading="lazy">
+                    <div class="service-body">
+                        <h3><i class="fa-solid fa-house" style="color:var(--orange); margin-right:0.5rem;"></i>Interior Painting</h3>
+                        <p>Transform your living spaces with precision interior painting. We handle every detail from prep to final coat.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Walls, ceilings &amp; trim</li>
+                            <li><i class="fa-solid fa-check"></i> Cabinet refinishing</li>
+                            <li><i class="fa-solid fa-check"></i> Drywall repair &amp; prep</li>
+                            <li><i class="fa-solid fa-check"></i> Low-VOC &amp; eco-friendly paints</li>
+                            <li><i class="fa-solid fa-check"></i> Color consultation included</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Exterior Painting -->
+                <div class="service-card">
+                    <img class="service-img"
+                         src="https://images.unsplash.com/photo-1525909002-1b05e0c869d8?w=800&q=80&fm=jpg&fit=crop"
+                         alt="Exterior house painting"
+                         loading="lazy">
+                    <div class="service-body">
+                        <h3><i class="fa-solid fa-sun" style="color:var(--orange); margin-right:0.5rem;"></i>Exterior Painting</h3>
+                        <p>Weather-resistant exterior painting that protects your property and boosts curb appeal for years to come.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Siding, stucco &amp; brick</li>
+                            <li><i class="fa-solid fa-check"></i> Decks, fences &amp; garages</li>
+                            <li><i class="fa-solid fa-check"></i> Power washing prep</li>
+                            <li><i class="fa-solid fa-check"></i> Caulking &amp; sealing</li>
+                            <li><i class="fa-solid fa-check"></i> 5-year warranty</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Commercial Painting -->
+                <div class="service-card">
+                    <img class="service-img"
+                         src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&fm=jpg&fit=crop"
+                         alt="Commercial painting projects"
+                         loading="lazy">
+                    <div class="service-body">
+                        <h3><i class="fa-solid fa-building" style="color:var(--orange); margin-right:0.5rem;"></i>Commercial Painting</h3>
+                        <p>Minimal-disruption commercial painting for offices, retail, warehouses, and multi-unit properties.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> Offices &amp; retail spaces</li>
+                            <li><i class="fa-solid fa-check"></i> Warehouses &amp; industrial</li>
+                            <li><i class="fa-solid fa-check"></i> Strata &amp; multi-unit</li>
+                            <li><i class="fa-solid fa-check"></i> After-hours scheduling</li>
+                            <li><i class="fa-solid fa-check"></i> WSIB insured &amp; bonded</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Who We Are</p>
+                <h2>About Pro Paint</h2>
+                <p>Barrie's locally owned and operated painting company — delivering quality you can see.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80&fm=jpg&fit=crop"
+                         alt="Pro Paint team at work"
+                         loading="lazy">
+                </div>
+                <div class="about-content">
+                    <p class="about-tagline">Proudly Serving Barrie &amp; Simcoe County</p>
+                    <h2>Over <span>15 Years</span> of Excellence</h2>
+                    <p>
+                        Pro Paint is a family-owned painting company based right here in Barrie, Ontario. 
+                        Since 2009, we've been the go-to choice for homeowners and businesses who demand 
+                        top-quality workmanship, honest pricing, and exceptional service.
+                    </p>
+                    <p>
+                        Our team of certified painters treats every project — big or small — with the same 
+                        attention to detail. We use only premium-grade paints from brands like Sherwin-Williams 
+                        and Benjamin Moore, ensuring a finish that looks beautiful and lasts.
+                    </p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2,500+</div>
+                            <div class="stat-label">Projects Done</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Get In Touch</p>
+                <h2>Request a Free Estimate</h2>
+                <p>Ready to refresh your space? Reach out today — we'll provide a detailed, no-obligation quote.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Call us or fill out the form — we typically respond within 2 hours during business hours.</p>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <a href="tel:+17059846097">(705) 984-6097</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Barrie, Ontario L4N 0A1</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Mon–Fri: 7:00 AM – 6:00 PM<br>Sat: 8:00 AM – 3:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <h4>Credentials</h4>
+                            <p>Fully Licensed &amp; Insured<br>WSIB Covered • $5M Liability</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="John Smith" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(705) 555-0123">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service...</option>
+                                <option value="interior">Interior Painting</option>
+                                <option value="exterior">Exterior Painting</option>
+                                <option value="commercial">Commercial Painting</option>
+                                <option value="other">Other / Multiple</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Details</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project — rooms, square footage, timeline..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-paper-plane"></i> Send Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 <a href="#">Pro Paint</a> — Barrie, Ontario. All rights reserved. | 
+        <a href="tel:+17059846097">(705) 984-6097</a></p>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navbar = document.getElementById('navbar');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile nav on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Form handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+                btn.style.background = '#22c55e';
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
